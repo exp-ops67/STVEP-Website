@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STVEP - Home</title>
+    <link rel="icon" href="Images/stveplogo.png">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #090615 0%, #0f0c1d 50%, #1a0a2e 100%);
+            color: white;
+            overflow-x: hidden;
+        }
+        
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            top: 0;
+            left: 0;
+            pointer-events: auto;
+        }
+        
+        .banner {
+            background: linear-gradient(135deg, #1a0a2e 0%, #0f0c1d 100%);
+            padding: 20px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid #4da6ff;
+            box-shadow: 0 4px 12px rgba(77, 166, 255, 0.3);
+            position: relative;
+            z-index: 10;
+            pointer-events: auto;
+        }
+        
+        .banner-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-shrink: 0;
+        }
+        
+        .banner-logo {
+            width: 170px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        
+        .banner-content {
+            text-align: center;
+        }
+        
+        .banner-content h1 {
+            margin: 0;
+            font-size: 1.1rem;
+            color: #4da6ff;
+            text-shadow: 0 0 15px rgba(77, 166, 255, 0.3);
+        }
+        
+        .banner-content p {
+            margin: 5px 0 0 0;
+            font-size: 0.8rem;
+            color: #b8e3ff;
+            opacity: 75%;
+        }
+        
+        .navbar {
+            background: transparent;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            box-shadow: none;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .navbar ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 0;
+            align-items: center;
+        }
+        
+        .navbar li {
+            border-right: 1px solid #4da6ff;
+            padding: 0 15px;
+        }
+        
+        .navbar li:last-child {
+            border-right: none;
+        }
+        
+        .navbar a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 4px 0;
+            position: relative;
+            transition: 0.3s ease;
+        }
+        
+        .navbar a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -3px;
+            width: 0%;
+            height: 2px;
+            background: #4da6ff;
+            transition: width 0.3s ease;
+        }
+        
+        .navbar a:hover::after,
+        .navbar a.active::after {
+            width: 100%;
+        }
+        
+        .navbar a:hover {
+            color: #b8e3ff;
+        }
+        
+        .header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 20px 0;
+            pointer-events: none;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .stvep-video {
+            position: relative;
+            z-index: 10;
+            pointer-events: auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            color: #4da6ff;
+            font-size: 2.4rem;
+            margin: 50px 0 35px 0;
+            text-shadow: 0 0 15px rgba(0, 180, 216, 0.2);
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            position: relative;
+            padding-bottom: 20px;
+        }
+        
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #4da6ff, transparent);
+        }
+        
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+        
+        main {
+            text-align: center;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+            pointer-events: none;
+        }
+        
+        .feature-img {
+            width: 400px;
+            height: 450px;
+            transform: scale(1);
+            transition: all 0.3s ease;
+            object-fit: cover;
+            margin: 15px;
+            border-radius: 10px;
+            border: 2px solid #4da6ff;
+            pointer-events: auto;
+        }
+        
+        .feature-img:hover {
+            box-shadow: 0 0 15px rgba(77, 166, 255, 0.7);
+            transform: scale(1.17);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .section-div {
+            background: rgba(30, 30, 30, 0.8);
+            border-left: 4px solid #4da6ff;
+            padding: 30px;
+            margin: 30px auto;
+            max-width: 900px;
+            border-radius: 5px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            pointer-events: auto;
+        }
+        
+        .section-div h3 {
+            color: #4da6ff;
+            font-size: 1.8rem;
+            margin-top: 0;
+            text-shadow: 0 0 15px rgba(77, 166, 255, 0.4);
+        }
+        
+        .section-div h4 {
+            color: #b8e3ff;
+            font-size: 1.3rem;
+            margin-top: 20px;
+        }
+        
+        .section-div p {
+            line-height: 1.8;
+            margin: 15px 0;
+        }
+        
+        .section-div ul {
+            margin: 20px 0;
+        }
+        
+        .section-div li {
+            margin: 15px 0;
+            line-height: 1.8;
+            text-align: left;
+        }
+        
+        .feature-img.clickable {
+            cursor: pointer;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        .modal-content {
+            position: relative;
+            max-width: 80%;
+            max-height: 80vh;
+            animation: slideIn 0.3s ease;
+            overflow-y: auto;
+            border-radius: 10px;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        .modal-content img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            border-radius: 10px;
+            display: block;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: #4da6ff;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        
+        .modal-close:hover {
+            color: #b8e3ff;
+        }
+        
+        .content-wrapper {
+            display: flex;
+            gap: 20px;
+            max-width: 1400px;
+            margin: 30px auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 5;
+            flex-direction: row;
+        }
+        
+        .sidebars-column {
+            flex: 0 0 280px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .sidebar {
+            flex: 0 0 250px;
+            background: rgba(30, 30, 30, 0.8);
+            border-left: 4px solid #4da6ff;
+            padding: 25px;
+            border-radius: 5px;
+            height: fit-content;
+        }
+        
+        .sidebar h3 {
+            color: #4da6ff;
+            font-size: 1.5rem;
+            margin-top: 0;
+            text-shadow: 0 0 15px rgba(77, 166, 255, 0.4);
+            text-align: center;
+        }
+        
+        .sidebar p {
+            line-height: 1.6;
+            margin: 15px 0;
+            text-align: justify;
+            font-size: 0.9rem;
+        }
+        
+        .main-content {
+            flex: 1;
+            text-align: center;
+        }
+    </style>
+</head>
+<!---some elements and ideas will be inspired from https://www.lausanneschool.com/-->
+
+<body>
+    <div id="particles-js"></div>
+
+    <div class="banner">
+        <div class="banner-left">
+            <img src="Images/stveplogo.png" class="banner-logo">
+            <div class="banner-content">
+                <h1>Strengthened Technical-Vocational Education Program</h1>
+                <p>"Empowering Tomorrow's Workforce: Building Skills, Building Futures"</p>
+            </div>
+        </div>
+        <nav class="navbar">
+            <ul>
+                <li><a class="active" href="index.html">Home</a></li>
+                <li><a href="about.html">About STVEP</a></li>
+                <li><a href="projectsninnovations.html">Projects & Innovations</a></li>
+                <li><a href="achievements.html">Achievements & Exclusive Events</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <h2 class="section-title">WELCOME TO STVEP</h2>
+
+    <header class="header">
+        <video src="Videos/coverpage.mp4" class="stvep-video" width="100%" style="max-width: 900px;" autoplay muted loop playsinline></video>
+    </header>
+
+    <main>
+        <div class="content-wrapper">
+            <div class="sidebars-column">
+                <div class="section-div">
+                    <h3>Permit of STVEP</h3>
+                    <img src="Images/stveppermit.jpg" class="feature-img clickable" id="permitImage">
+                </div>
+
+                <div class="sidebar">
+                    <h3>OUR VISION</h3>
+                    <p>A globally competitive Technical-Vocational Secondary Education Program in a knowledge-based economy.</p>
+                    <h3>OUR MISSION</h3>
+                    <p>To create opportunities for high school students to acquire the necessary academic competence, technical-vocational skills/employability skills and other life skills needed to cope up with the rapid change of technology in a knowledge-based
+                        economy.
+                    </p>
+                </div>
+            </div>
+
+            <div class="main-content">
+                <div class="section-div">
+                    <h3>OUR PHILOSOPHY</h3>
+                    <p>A Technical-Vocational Secondary Education Program that provides utmost development of the individual as a total person equipped with technical-vocational and academic competencies, proper work ethics and desirable values that will
+                        make the person economically-stable, responsible, law-abiding citizen, productive, and competitive in the world of work</p>
+                </div>
+
+                <div class="section-div">
+                    <h3>GOALS</h3>
+                    <p>A technical-vocational education program that provides opportunities for the secondary education graduates to acquire the necessary competencies and qualification to enable them to pursue college education, post secondary education,
+                        venture into entrepreneurship, or be directly absorbed in the world of work.</p>
+                    <br><br>
+                    <h3>OBJECTIVES</h3>
+                    <ul>
+                        <li>A. Provide Career option to students through the "Strengthened Technical and Vocational Education Program."</li>
+                        <li>B. Equip students with certifiable technical, vocational, industrial and other relevant skills to be productive citizens of the country.</li>
+                        <li>C. Improve students' performance in skills and academic competence, achievement tests, accreditation and equivalency for certification purposes and in the actual world of work.</li>
+                        <li>D. Upgrade the competency of technical-vocational teachers in the delivery of basic and certifiable skills in the different technical-Vocational courses through skills trainings, seminars and formal studies.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="particles.js"></script>
+    <!---used for background effects-->
+    <script>
+        particlesJS("particles-js", {
+            particles: {
+                number: {
+                    value: 100,
+                    density: {
+                        enable: true,
+                        value_area: 1000
+                    }
+                },
+                color: {
+                    value: ["#00ffff", "#1e90ff", "#00bfff", "#1ca9c9"]
+                },
+                shape: {
+                    type: "circle"
+                },
+                opacity: {
+                    value: 0.7,
+                    random: true,
+                    anim: {
+                        enable: true,
+                        speed: 1,
+                        opacity_min: 0.2,
+                        sync: false
+                    }
+                },
+                size: {
+                    value: 4,
+                    random: true,
+                    anim: {
+                        enable: true,
+                        speed: 3,
+                        size_min: 0.5,
+                        sync: true
+                    }
+                },
+                line_linked: {
+                    enable: true,
+                    distance: 180,
+                    color: "#00ffff",
+                    opacity: 0.6,
+                    width: 1.8
+                },
+                move: {
+                    enable: true,
+                    speed: 1.5,
+                    direction: "none",
+                    random: true,
+                    straight: false,
+                    out_mode: "out",
+                    bounce: false
+                }
+            },
+            interactivity: {
+                detect_on: "canvas",
+                events: {
+                    onhover: {
+                        enable: true,
+                        mode: "grab"
+                    },
+                    onclick: {
+                        enable: true,
+                        mode: "push"
+                    },
+                    resize: true
+                },
+                modes: {
+                    grab: {
+                        distance: 160,
+                        line_linked: {
+                            opacity: 1
+                        }
+                    },
+                    push: {
+                        particles_nb: 6
+                    }
+                }
+            },
+            retina_detect: true
+        });
+    </script>
+
+    <script>
+        // Handle permit image click to open modal
+        const permitImage = document.getElementById('permitImage');
+        const imageModal = document.getElementById('imageModal');
+        const modalImage = document.getElementById('modalImage');
+        const modalClose = document.querySelector('.modal-close');
+
+        if (permitImage) {
+            permitImage.addEventListener('click', function() {
+                modalImage.src = this.src;
+                imageModal.classList.add('active');
+            });
+        }
+
+        if (modalClose) {
+            modalClose.addEventListener('click', function() {
+                imageModal.classList.remove('active');
+            });
+        }
+
+        imageModal.addEventListener('click', function(event) {
+            if (event.target === imageModal) {
+                imageModal.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+
+</html>

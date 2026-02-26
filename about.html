@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STVEP - About Us</title>
+    <link rel="icon" href="Images/stveplogo.png">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #090615 0%, #0f0c1d 50%, #1a0a2e 100%);
+            color: white;
+            overflow-x: hidden;
+        }
+        
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            top: 0;
+            left: 0;
+        }
+        
+        .banner {
+            background: linear-gradient(135deg, #1a0a2e 0%, #0f0c1d 100%);
+            padding: 20px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid #4da6ff;
+            box-shadow: 0 4px 12px rgba(77, 166, 255, 0.3);
+            position: relative;
+            z-index: 10;
+            pointer-events: auto;
+        }
+        
+        .banner-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-shrink: 0;
+        }
+        
+        .banner-logo {
+            width: 170px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        
+        .banner-content {
+            text-align: center;
+        }
+        
+        .banner-content h1 {
+            margin: 0;
+            font-size: 1.1rem;
+            color: #4da6ff;
+            text-shadow: 0 0 15px rgba(77, 166, 255, 0.3);
+        }
+        
+        .banner-content p {
+            margin: 5px 0 0 0;
+            font-size: 0.8rem;
+            color: #b8e3ff;
+            opacity: 75%;
+        }
+        
+        .navbar {
+            background: transparent;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            box-shadow: none;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .navbar ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 0;
+            align-items: center;
+        }
+        
+        .navbar li {
+            border-right: 1px solid #4da6ff;
+            padding: 0 15px;
+        }
+        
+        .navbar li:last-child {
+            border-right: none;
+        }
+        
+        .navbar a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 4px 0;
+            position: relative;
+            transition: 0.3s ease;
+        }
+        
+        .navbar a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -3px;
+            width: 0%;
+            height: 2px;
+            background: #4da6ff;
+            transition: width 0.3s ease;
+        }
+        
+        .navbar a:hover::after,
+        .navbar a.active::after {
+            width: 100%;
+        }
+        
+        .navbar a:hover {
+            color: #b8e3ff;
+        }
+        
+        .content {
+            flex: 1;
+            padding: 2rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+            z-index: 5;
+            position: relative;
+        }
+        
+        .hero {
+            background: rgba(26, 23, 48, 0.7);
+            padding: 2rem;
+            border-radius: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .hero h1 {
+            color: #4da6ff;
+            font-size: 2.5rem;
+            text-align: center;
+        }
+        
+        .hero p {
+            color: #b3b3cc;
+            text-align: center;
+            margin-top: 1rem;
+        }
+        
+        .section {
+            background: rgba(26, 23, 48, 0.7);
+            padding: 2rem;
+            border-radius: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .section h2 {
+            color: #4da6ff;
+            margin-bottom: 1rem;
+        }
+        
+        .section p,
+        .section dd,
+        .section dt {
+            color: #b3b3cc;
+        }
+        
+        .content-wrapper {
+            display: flex;
+            gap: 20px;
+            max-width: 1400px;
+            margin: 10px auto 30px auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 5;
+            flex-direction: row;
+        }
+        
+        .sidebar {
+            flex: 0 0 280px;
+            background: rgba(30, 30, 30, 0.8);
+            border-left: 4px solid #4da6ff;
+            padding: 25px;
+            border-radius: 5px;
+            height: fit-content;
+        }
+        
+        .sidebar h3 {
+            color: #4da6ff;
+            font-size: 1.5rem;
+            margin-top: 0;
+            text-shadow: 0 0 15px rgba(77, 166, 255, 0.4);
+            text-align: center;
+        }
+        
+        .sidebar-left {
+            flex: 0 0 280px;
+        }
+        
+        .sidebar-right {
+            flex: 0 0 280px;
+        }
+        
+        .main-content {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .sidebar-image-container {
+            background: rgba(26, 23, 48, 0.7);
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid #4da6ff;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .sidebar-image-container:last-child {
+            margin-bottom: 0;
+        }
+        
+        .feature-img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            border-radius: 5px;
+            border: 2px solid #4da6ff;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-img.clickable {
+            cursor: pointer;
+        }
+        
+        .feature-img:hover {
+            box-shadow: 0 0 15px rgba(77, 166, 255, 0.7);
+            transform: scale(1.05);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        .modal-content {
+            position: relative;
+            max-width: 80%;
+            max-height: 80vh;
+            animation: slideIn 0.3s ease;
+            overflow-y: auto;
+            border-radius: 10px;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        .modal-content img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            border-radius: 10px;
+            display: block;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: #4da6ff;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        
+        .modal-close:hover {
+            color: #b8e3ff;
+        }
+        
+        .card {
+            background: linear-gradient(135deg, rgba(77, 166, 255, 0.15) 0%, rgba(0, 212, 255, 0.08) 100%);
+            backdrop-filter: blur(12px);
+            color: white;
+            padding: 30px 20px;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+            border: 2px solid rgba(77, 166, 255, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+            z-index: 0;
+        }
+        
+        .card:hover::before {
+            left: 100%;
+        }
+        
+        .card>* {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .card p {
+            font-family: 'Verdana', 'Segoe UI', sans-serif;
+            font-size: 0.95rem;
+            margin: 4px 0;
+            color: #e0f7ff;
+        }
+        
+        .card h3 {
+            color: #ffffff;
+            font-size: 1.15rem;
+            margin: 10px 0 0 0;
+            font-weight: 600;
+        }
+        
+        .card:hover {
+            box-shadow: 0 15px 40px rgba(77, 166, 255, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            transform: translateY(-8px) scale(1.02);
+            border-color: rgba(77, 166, 255, 0.7);
+            background: linear-gradient(135deg, rgba(77, 166, 255, 0.25) 0%, rgba(0, 212, 255, 0.15) 100%);
+        }
+        
+        .container {
+            display: flex;
+            gap: 20px;
+            padding: 40px 20px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            justify-content: center;
+        }
+        
+        .card:nth-child(-n+3) {
+            flex: 0 0 26%;
+        }
+
+        .card:nth-child(n+4) {
+            flex: 0 0 24%;
+        }
+        
+        .img-box {
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 15px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid rgba(77, 166, 255, 0.5);
+            box-shadow: 0 0 20px rgba(77, 166, 255, 0.3), inset 0 0 20px rgba(77, 166, 255, 0.1);
+            transition: all 0.4s ease;
+        }
+        
+        .img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s cubic-bezier(0.23, 1, 0.320, 1);
+            filter: brightness(1);
+            cursor: pointer;
+        }
+        
+        .img-box img:hover {
+            transform: scale(1.2) rotate(2deg);
+            filter: brightness(1.2);
+        }
+        
+        .card:hover .img-box {
+            box-shadow: 0 0 25px rgba(77, 166, 255, 0.6), inset 0 0 25px rgba(77, 166, 255, 0.2);
+            border-color: rgba(77, 166, 255, 0.8);
+        }
+        
+        .role-badge {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #4da6ff, #00d4ff);
+            color: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-align: center;
+            margin: 15px auto;
+            margin-top: 10px;
+            box-shadow: 0 6px 20px rgba(77, 166, 255, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+        
+        .card:hover .role-badge {
+            box-shadow: 0 8px 25px rgba(77, 166, 255, 0.6);
+            transform: scale(1.05);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .card {
+                flex: 1 1 100%;
+                max-width: 320px;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .card {
+                padding: 20px 15px;
+            }
+            .img-box {
+                width: 120px;
+                height: 120px;
+            }
+            .role-badge {
+                padding: 10px 20px;
+                font-size: 0.8rem;
+            }
+        }
+        
+        .section-title {
+            text-align: center;
+            color: #4da6ff;
+            font-size: 2.4rem;
+            margin: 50px 0 35px 0;
+            text-shadow: 0 0 15px rgba(0, 180, 216, 0.2);
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            position: relative;
+            padding-bottom: 20px;
+        }
+        
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #4da6ff, transparent);
+        }
+        
+        .contextual-content,
+        .lower-content {
+            max-width: 1400px;
+            margin: 30px auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 5;
+        }
+        
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        .uniform-section {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            padding: 40px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 5;
+            flex-wrap: wrap;
+        }
+
+        .uniform-container {
+            flex: 0 1 400px;
+            background: rgba(26, 23, 48, 0.7);
+            border-radius: 12px;
+            padding: 25px;
+            border: 2px solid rgba(77, 166, 255, 0.3);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .uniform-container:hover {
+            border-color: rgba(77, 166, 255, 0.7);
+            box-shadow: 0 8px 25px rgba(77, 166, 255, 0.2);
+        }
+
+        .uniform-container h3 {
+            color: #4da6ff;
+            font-size: 1.5rem;
+            margin: 0 0 20px 0;
+            text-shadow: 0 0 15px rgba(77, 166, 255, 0.4);
+        }
+
+        .uniform-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid rgba(77, 166, 255, 0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .uniform-image:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 20px rgba(77, 166, 255, 0.5);
+        }
+
+        .uniform-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .uniform-modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .uniform-modal-content {
+            position: relative;
+            max-width: 85%;
+            max-height: 85vh;
+            overflow: hidden;
+        }
+
+        .uniform-modal-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            border-radius: 10px;
+        }
+
+        .uniform-modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: white;
+            font-size: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1001;
+            background: rgba(77, 166, 255, 0.3);
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 2px solid #4da6ff;
+            line-height: 1;
+        }
+
+        .uniform-modal-close:hover {
+            background: rgba(77, 166, 255, 0.7);
+            color: #b8e3ff;
+            transform: scale(1.1);
+        }
+
+        .uniform-modal-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(77, 166, 255, 0.5);
+            border: 2px solid #4da6ff;
+            color: white;
+            font-size: 30px;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            z-index: 1001;
+        }
+
+        .uniform-modal-nav:hover {
+            background: rgba(77, 166, 255, 0.8);
+        }
+
+        .uniform-modal-nav.prev {
+            left: 20px;
+        }
+
+        .uniform-modal-nav.next {
+            right: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .uniform-section {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .uniform-container {
+                flex: 1 1 100%;
+            }
+            .uniform-image {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="particles-js"></div>
+
+    <div class="modal" id="imageModal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <img id="modalImage" src="">
+        </div>
+    </div>
+
+    <div class="uniform-modal" id="uniformModal">
+        <div class="uniform-modal-content">
+            <span class="uniform-modal-close">&times;</span>
+            <img id="uniformModalImage" src="" class="uniform-modal-image">
+            <div class="uniform-modal-nav prev" id="prevUniform">❮</div>
+            <div class="uniform-modal-nav next" id="nextUniform">❯</div>
+        </div>
+    </div>
+
+    <div class="banner">
+        <div class="banner-left">
+            <img src="Images/stveplogo.png" class="banner-logo">
+            <div class="banner-content">
+                <h1>Strengthened Technical-Vocational Education Program</h1>
+                <p>"Empowering Tomorrow's Workforce: Building Skills, Building Futures"</p>
+            </div>
+        </div>
+        <nav class="navbar">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a class="active" href="about.html">About STVEP</a></li>
+                <li><a href="projectsninnovations.html">Projects & Innovations</a></li>
+                <li><a href="achievements.html">Achievements & Exclusive Events</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <h2 class="section-title">About STVEP</h2>
+
+    <main class="content">
+        <div class="content-wrapper">
+            <div class="sidebar sidebar-left">
+                <h3>Rules and Regulations</h3>
+                <div class="sidebar-image-container">
+                    <img src="Images/stveprnr1.jpg" class="feature-img clickable" id="rnr1Image">
+                </div>
+                <div class="sidebar-image-container">
+                    <img src="Images/stveprnr2.jpg" class="feature-img clickable" id="rnr2Image">
+                </div>
+            </div>
+
+            <div class="main-content">
+                <section class="section about-section">
+                    <h2>COMPETENCY-BASED CURRICULUM</h2>
+                    <p>The Technical-Vocational High Schools shall adopt the "Strengthened Technical Vocational Education Program (STVEP)" using the Competency-Based Curriculum (CBC). It is a framework or guide for the subsequent detailed development of
+                        curriculum and associated methodologies and training and assessment resources. <br><mark>The CBC specifies outcomes which are consistent with the requirements of the workplace as agreed through the industry or community consultations.</mark></p>
+                </section>
+
+                <section class="section">
+                    <h2>Criteria of Selecting Qualified STVEP Students</h2>
+                    <p style="font-size: 1.25rem; line-height: 2;">
+                        50% - General Average<br> 20% Practical Test<br> 20% Written Test<br> 10% Interview<br>
+                        <hr style="border-top: 2px solid #4da6ff; display: block; width: 100%; margin: 10px 0;"> = 100%
+                    </p>
+                </section>
+            </div>
+
+            <div class="sidebar sidebar-right">
+                <h3>Student Enrollment</h3>
+                <div class="sidebar-image-container">
+                    <img src="Images/stvep_sep.jpg" class="feature-img clickable" id="sepImage">
+                </div>
+
+                <div class="sidebar-image-container">
+                    <div style="width: 100%;">
+                        <h4 style="color: #4da6ff; margin-top: 0; text-align: center;">QUALIFICATIONS</h4>
+                        <p style="color: #b3b3cc; font-size: 0.95rem; line-height: 1.6; text-align: justify;">Learners should have no grade below 85% in every quarter for English, Math, Science, Filipino and T.L.E./E.P,P (from 1st to 3rd quarter) and no grade below 83% every other subjects (from 1st to 3rd quarter).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="contextual-content">
+            <section class="section">
+                <h2>CONTEXTUAL LEARNING MATRIX</h2>
+                <p>Learning must be designed so that students can carry out activities and solve problems in a way that reflects the nature of such tasks in the real world. In order to achieve this goal, schools are encouraged to create curriculum committee
+                    composed of technology and related subject teachers who will:</p>
+                <ul>
+                    <li>a. Identify concepts in related subjects that could be integrated with TVE competencies. (see appendices - CLM Form and Sample Matrix)</li>
+                    <li>b. Plan learning activities with teachers teaching specialization for better appreciation of the lesson.</li>
+                    <li>c. Devise ways and means on how to carry out the plan</li>
+                </ul>
+            </section>
+        </div>
+
+        <div class="lower-content">
+            <section class="section">
+                <h2>REQUIREMENTS</h2>
+                <ul>
+                    <li> Report Card (Certified Machine Copy)</li>
+                    <li> Duty Accomplished application form with 1x1 ID picture</li>
+                </ul>
+                <br><br>
+                <h2>OTHER REQUIREMENTS</h2>
+                <ul>
+                    <li>Must pass the practical, interview and written test</li>
+                    <li>Must be of Good Moral Character</li>
+                    <li>Must be in good physical condition and competent to handle tools and equipment related to the Strengthened Technical-Vocational Education Program.</li>
+                </ul>
+            </section>
+
+            <h2 class="section-title">STVEP School Uniform</h2>
+            <div class="uniform-section">
+                <div class="uniform-container">
+                    <h3>Boys Uniform</h3>
+                    <img src="Images/schooluniformboys.jpg" class="uniform-image" data-uniform="boys">
+                </div>
+                <div class="uniform-container">
+                    <h3>Girls Uniform</h3>
+                    <img src="Images/schooluniformgirls.jpg" class="uniform-image" data-uniform="girls">
+                </div>
+            </div>
+
+            <h2 style="text-align: center;">Organizational Structure</h2>
+
+            <main class="container">
+                <div class="card">
+                    <div class="img-box">
+                        <img src="Images/sircharlie.png">
+                    </div>
+                    <div class="role-badge">Principal - IV</div>
+                    <h3>Charlie D. Begas, MS</h3>
+                </div>
+
+                <hr style="z-index: 10000;">
+
+                <div class="card">
+                    <div class="img-box">
+                        <img src="Images/Beth Zata.jpg">
+                    </div>
+                    <div class="role-badge">Head Teacher - V</div>
+                    <h3>Maribeth Z. Zata</h3>
+                </div>
+                <hr style="z-index: 10000;">
+                
+                <div class="card">
+                    <div class="img-box">
+                        <img src="Images/IsidroOliveros.jpg">
+                    </div>
+                    <div class="role-badge">STVEP Program Coordinator</div>
+                    <h3>Isidro P. Oliveros</h3>
+                </div>
+
+                <div class="card">
+                    <div class="img-box">
+                        <img src="Images/SirRenor.jpg">
+                    </div>
+                    <div class="role-badge">Teacher III (TLE)</div>
+                    <h3>Reñor C. Barrera</h3>
+                </div>
+
+                <div class="card">
+                    <div class="img-box">
+                        <img src="Images/Ma'am Rowelyn.png">
+                    </div>
+                    <div class="role-badge">Teacher III (TLE)</div>
+                    <h3>Rowelyn F. Villaruz</h3>
+                </div>
+
+                <div class="card">
+                    <div class="img-box">
+                        <img src="Images/babyrly.jpg">
+                    </div>
+                    <div class="role-badge">Teacher II (TLE)</div>
+                    <h3>Babyrly Mae Alosado</h3>
+                </div>
+
+                <div class="card">
+                    <div class="img-box">
+                        <img src="Images/ivyfedora.jpg">
+                    </div>
+                    <div class="role-badge">Teacher I (TLE)</div>
+                    <h3>Ma. Ivy Grace Capapas</h3>
+                </div>
+            </main>
+        </div>
+    </main>
+
+</html>
+<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+<!---used for background effects-->
+<script>
+    particlesJS('particles-js', {
+        "particles": {
+            "number": {
+                "value": 150,
+                "density": {
+                    "enable": true,
+                    "value_area": 1000
+                }
+            },
+            "color": {
+                "value": ["0096FF"]
+            },
+            "shape": {
+                "type": "circle",
+                "stroke": {
+                    "width": 0,
+                    "color": "#000000"
+                }
+            },
+            "opacity": {
+                "value": 0.7,
+                "random": true,
+                "anim": {
+                    "enable": true,
+                    "speed": 1,
+                    "opacity_min": 0.2,
+                    "sync": false
+                }
+            },
+            "size": {
+                "value": 4,
+                "random": true,
+                "anim": {
+                    "enable": true,
+                    "speed": 3,
+                    "size_min": 0.5,
+                    "sync": false
+                }
+            },
+            "line_linked": {
+                "enable": true,
+                "distance": 150,
+                "color": "#0096FF",
+                "opacity": 0.5,
+                "width": 1.5
+            },
+            "move": {
+                "enable": true,
+                "speed": 1.5,
+                "direction": "none",
+                "random": true,
+                "straight": false,
+                "out_mode": "out",
+                "bounce": false
+            }
+        },
+        "interactivity": {
+            "detect_on": "canvas",
+            "events": {
+                "onhover": {
+                    "enable": true,
+                    "mode": "grab"
+                },
+                "onclick": {
+                    "enable": true,
+                    "mode": "push"
+                },
+                "resize": true
+            },
+            "modes": {
+                "grab": {
+                    "distance": 160,
+                    "line_linked": {
+                        "opacity": 1
+                    }
+                },
+                "push": {
+                    "particles_nb": 6
+                }
+            }
+        },
+        "retina_detect": true
+    });
+
+    // Handle image clicks to open modal
+    const imageModal = document.getElementById('imageModal');
+    const modalImage = document.getElementById('modalImage');
+    const modalClose = document.querySelector('.modal-close');
+
+    // Get all clickable images (sidebar images and card images)
+    const clickableImages = document.querySelectorAll('.feature-img.clickable, .card .img-box img');
+
+    clickableImages.forEach(img => {
+        img.addEventListener('click', function() {
+            modalImage.src = this.src;
+            imageModal.classList.add('active');
+        });
+    });
+
+    if (modalClose) {
+        modalClose.addEventListener('click', function() {
+            imageModal.classList.remove('active');
+        });
+    }
+
+    imageModal.addEventListener('click', function(event) {
+        if (event.target === imageModal) {
+            imageModal.classList.remove('active');
+        }
+    });
+
+    // Handle uniform image clicks with navigation
+    const uniformImages = document.querySelectorAll('.uniform-image');
+    const uniformModal = document.getElementById('uniformModal');
+    const uniformModalImage = document.getElementById('uniformModalImage');
+    const uniformModalClose = document.querySelector('.uniform-modal-close');
+    const prevBtn = document.getElementById('prevUniform');
+    const nextBtn = document.getElementById('nextUniform');
+    
+    let uniformImageSources = [];
+    let currentUniformIndex = 0;
+
+    // Store all uniform image sources
+    uniformImages.forEach((img, index) => {
+        uniformImageSources.push(img.src);
+        img.addEventListener('click', function() {
+            currentUniformIndex = index;
+            openUniformModal(index);
+        });
+    });
+
+    function openUniformModal(index) {
+        uniformModalImage.src = uniformImageSources[index];
+        uniformModal.classList.add('active');
+    }
+
+    if (uniformModalClose) {
+        uniformModalClose.addEventListener('click', function(e) {
+            e.stopPropagation();
+            uniformModal.classList.remove('active');
+        });
+    }
+
+    prevBtn.addEventListener('click', function() {
+        currentUniformIndex = (currentUniformIndex - 1 + uniformImageSources.length) % uniformImageSources.length;
+        uniformModalImage.src = uniformImageSources[currentUniformIndex];
+    });
+
+    nextBtn.addEventListener('click', function() {
+        currentUniformIndex = (currentUniformIndex + 1) % uniformImageSources.length;
+        uniformModalImage.src = uniformImageSources[currentUniformIndex];
+    });
+
+    uniformModal.addEventListener('click', function(event) {
+        if (event.target === uniformModal) {
+            uniformModal.classList.remove('active');
+        }
+    });
+
+</script>
+</body>
+
+</html>

@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STVEP - Achievements & Exclusive Events</title>
+    <link rel="icon" href="Images/stveplogo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #090615 0%, #0f0c1d 50%, #1a0a2e 100%);
+            color: #e0e0f0;
+            overflow-x: hidden;
+        }
+        
+        
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            top: 0;
+            left: 0;
+        }
+        
+        .banner {
+            background: linear-gradient(135deg, #1a0a2e 0%, #0f0c1d 100%);
+            padding: 20px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid #4da6ff;
+            box-shadow: 0 4px 12px rgba(77, 166, 255, 0.3);
+            position: relative;
+            z-index: 10;
+            pointer-events: auto;
+        }
+        
+        .banner-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-shrink: 0;
+        }
+        
+        .banner-logo {
+            width: 170px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        
+        .banner-content {
+            text-align: center;
+        }
+        
+        .banner-content h1 {
+            margin: 0;
+            font-size: 1.1rem;
+            color: #4da6ff;
+            text-shadow: 0 0 15px rgba(77, 166, 255, 0.3);
+        }
+        
+        .banner-content p {
+            margin: 5px 0 0 0;
+            font-size: 0.8rem;
+            color: #b8e3ff;
+            opacity: 75%;
+        }
+        
+        .navbar {
+            background: transparent;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            box-shadow: none;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .navbar ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 0;
+            align-items: center;
+        }
+        
+        .navbar li {
+            border-right: 1px solid #4da6ff;
+            padding: 0 15px;
+        }
+        
+        .navbar li:last-child {
+            border-right: none;
+        }
+        
+        .navbar a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 4px 0;
+            position: relative;
+            transition: 0.3s ease;
+        }
+        
+        .navbar a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -3px;
+            width: 0%;
+            height: 2px;
+            background: #4da6ff;
+            transition: width 0.3s ease;
+        }
+        
+        .navbar a:hover::after,
+        .navbar a.active::after {
+            width: 100%;
+        }
+        
+        .navbar a:hover {
+            color: #b8e3ff;
+        }
+        
+        .section-title {
+            text-align: center;
+            color: #4da6ff;
+            font-size: 2.4rem;
+            margin: 50px 0 35px 0;
+            text-shadow: 0 0 15px rgba(0, 180, 216, 0.2);
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            position: relative;
+            padding-bottom: 20px;
+        }
+        
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #4da6ff, transparent);
+        }
+        
+        .description h2 {
+            color: #4da6ff;
+            margin-bottom: 15px;
+            font-size: 26px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .container {
+            background: rgba(25, 30, 50, 0.4);
+            backdrop-filter: blur(10px);
+            max-width: 1250px;
+            margin: 35px auto;
+            border-radius: 16px;
+            border: 1px solid rgba(0, 180, 216, 0.15);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            z-index: 2;
+            padding: 50px;
+            min-height: 400px;
+        }
+        
+        .video-container {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+        
+        .gallery-radio {
+            display: none;
+        }
+        
+        .gallery-label {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        #photoToggle:checked~div label[for="photoToggle"],
+        #videoToggle:checked~div label[for="videoToggle"] {
+            background: linear-gradient(135deg, #4da6ff, #00bfff) !important;
+            color: white !important;
+            border: none !important;
+        }
+        
+        #photoToggle:checked~div label[for="videoToggle"],
+        #videoToggle:checked~div label[for="photoToggle"] {
+            background: rgba(77, 166, 255, 0.3) !important;
+            color: #b8e3ff !important;
+            border: 2px solid #4da6ff !important;
+        }
+        
+        #photoGallery {
+            display: grid !important;
+        }
+        
+        #videoGallery {
+            display: none !important;
+        }
+        
+        #videoToggle:checked~#photoGallery {
+            display: none !important;
+        }
+        
+        #videoToggle:checked~#videoGallery {
+            display: grid !important;
+        }
+        
+        .card {
+            background: rgba(0, 180, 216, 0.08);
+            border-left: 5px solid #4da6ff;
+            padding: 25px;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .card h2 {
+            color: #4da6ff;
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-size: 20px;
+            font-weight: 700;
+        }
+        
+        .card p {
+            color: #b8c8e0;
+            margin: 0;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+        
+        .info-section {
+            display: flex;
+            padding: 40px 50px;
+            gap: 40px;
+            background: rgba(0, 20, 40, 0.2);
+            border-top: 1px solid rgba(0, 180, 216, 0.1);
+        }
+        
+        .description {
+            flex: 0 0 40%;
+        }
+        
+        .info-box {
+            flex: 1;
+            padding: 30px;
+            border-left: 5px solid #4da6ff;
+            background: rgba(0, 180, 216, 0.08);
+            border-radius: 8px;
+        }
+        
+        .info-box img {
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid rgba(0, 180, 216, 0.2);
+        }
+        
+        .gallery-img-200, 
+        .gallery-video {
+            width: 100%; 
+            height: 200px; 
+            object-fit: cover; 
+            border-radius: 8px; 
+            border: 1px solid rgba(0, 180, 216, 0.3);
+        }
+        
+        .gallery-img-250 {
+            width: 100%; 
+            height: 250px; 
+            object-fit: cover; 
+            border-radius: 8px; 
+            border: 1px solid rgba(0, 180, 216, 0.3);
+        }
+
+        .image-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            height: 250px;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .image-container:hover img {
+            transform: scale(1.05);
+        }
+
+        .image-description {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, transparent 100%);
+            color: #e0e0f0;
+            padding: 20px 15px 15px 15px;
+            font-size: 0.9rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            text-align: center;
+        }
+
+        .image-container:hover .image-description {
+            opacity: 1;
+        }
+
+        .image-container.no-hover {
+            cursor: auto;
+        }
+
+        .gallery-3column {
+            display: grid; 
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 15px; 
+            margin-bottom: 40px;
+        }
+        
+        .gallery-4col {
+            display: grid; 
+            grid-template-columns: repeat(4, 1fr); 
+            gap: 15px; 
+            margin-bottom: 40px;
+        }
+        
+        .gallery-3col {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 15px; 
+            max-width: 1200px; 
+            margin: 30px auto; 
+            padding: 0 20px;
+        }
+        
+        .section-heading {
+            text-align: center; 
+            color: #4da6ff; 
+            font-size: 1.8rem; 
+            margin: 0 0 30px 0; 
+            text-transform: uppercase; 
+            letter-spacing: 1px;
+        }
+        
+        .subsection-heading {
+            color: #4da6ff; 
+            font-size: 1.4rem; 
+            margin: 30px 0 15px 0; 
+            text-transform: uppercase; 
+            letter-spacing: 1px;
+        }
+        
+        .subsection-text {
+            color: #b8c8e0; 
+            margin-bottom: 20px;
+        }
+        
+        .gallery-label-active {
+            padding: 12px 30px; 
+            background: linear-gradient(135deg, #4da6ff, #00bfff); 
+            color: white; 
+            border: none; 
+            border-radius: 5px; 
+            font-weight: 700; 
+            font-size: 14px; 
+            cursor: pointer; 
+            text-transform: uppercase; 
+            letter-spacing: 1px; 
+            transition: all 0.3s ease; 
+            display: inline-block;
+        }
+        
+        .gallery-label-inactive {
+            padding: 12px 30px; 
+            background: rgba(77, 166, 255, 0.3); 
+            color: #b8e3ff; 
+            border: 2px solid #4da6ff; 
+            border-radius: 5px; 
+            font-weight: 700; 
+            font-size: 14px; 
+            cursor: pointer; 
+            text-transform: uppercase; 
+            letter-spacing: 1px; 
+            transition: all 0.3s ease; 
+            display: inline-block;
+        }
+        
+        @media (max-width: 768px) {
+            .banner-logo {
+                width: 120px;
+                height: 120px;
+            }
+            .banner-content h1 {
+                font-size: 0.9rem;
+            }
+            .navbar {
+                flex-wrap: wrap;
+            }
+            .container {
+                padding: 30px;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+        }
+        
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            position: relative;
+            max-width: 80%;
+            max-height: 80vh;
+            border: 2px solid #4da6ff;
+            box-shadow: 0 0 40px rgba(0, 180, 216, 0.3);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content img,
+        .modal-content video {
+            max-width: 100%;
+            max-height: 85vh;
+            border-radius: 10px;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 30px;
+            color: #fff;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 2001;
+            transition: all 0.2s ease;
+        }
+        
+        .modal-close:hover {
+            color: #4da6ff;
+            transform: scale(1.2);
+        }
+        
+        .modal-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(77, 166, 255, 0.2);
+            border: 2px solid #4da6ff;
+            color: #4da6ff;
+            font-size: 32px;
+            padding: 15px 20px;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2001;
+        }
+        
+        .modal-nav-btn:hover {
+            background: rgba(77, 166, 255, 0.4);
+            box-shadow: 0 4px 15px rgba(77, 166, 255, 0.4);
+        }
+        
+        .modal-nav-btn:active {
+            transform: translateY(-50%) scale(0.95);
+        }
+        
+        .modal-nav-btn.prev-modal {
+            left: 20px;
+        }
+        
+        .modal-nav-btn.next-modal {
+            right: 20px;
+        }
+        
+        img.clickable,
+        video.clickable {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        img.clickable:hover,
+        video.clickable:hover {
+            transform: scale(1.03);
+            box-shadow: 0 4px 12px rgba(0, 180, 216, 0.25);
+        }
+    </style>
+</head>
+
+<body>
+    <div id="particles-js"></div>
+    
+    <div class="modal" id="mediaModal">
+        <span class="modal-close">&times;</span>
+        <button class="modal-nav-btn prev-modal" onclick="prevModalImage()">&#10094;</button>
+        <div class="modal-content">
+            <img id="modalMedia" src="" style="display:none;">
+            <video id="modalVideo" style="display:none;" controls></video>
+        </div>
+        <button class="modal-nav-btn next-modal" onclick="nextModalImage()">&#10095;</button>
+    </div>
+
+    <div class="banner">
+        <div class="banner-left">
+            <img src="Images/stveplogo.png" class="banner-logo">
+            <div class="banner-content">
+                <h1>Strengthened Technical-Vocational Education Program</h1>
+                <p>"Empowering Tomorrow's Workforce: Building Skills, Building Futures"</p>
+            </div>
+        </div>
+        <nav class="navbar">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About STVEP</a></li>
+                <li><a href="projectsninnovations.html">Projects & Innovations</a></li>
+                <li><a class="active" href="achievements.html">Achievements & Exclusive Events</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <h2 class="section-title">Awards and Certificates</h2>
+
+    <div class="container">
+        <h3 class="section-heading">Trainings & Competitions Attended</h3>
+
+        <h4 class="subsection-heading">Training Programs</h4>
+        <p class="subsection-text">Various training programs and workshops offered to students to enhance their technical skills, competencies. These trainings may also include applications of AI in different fields, ethical considerations, and practical exercises to help students
+            understand how to effectively use AI tools and technologies in their projects and future careers.
+        </p>
+        <div class="gallery gallery-4col">
+            <img src="Images/ftt1.jpg" class="gallery-img-200">
+            <img src="Images/ftt2.jpg" class="gallery-img-200">
+            <img src="Images/yeso1.jpg" class="gallery-img-200">
+            <img src="Images/yeso2.jpg" class="gallery-img-200">
+            <img src="Images/roomtraining1.jpg" class="gallery-img-200">
+            <img src="Images/roomtraining2.jpg" class="gallery-img-200" alt="Training 6">
+            <img src="Images/roomtraining3.jpg" class="gallery-img-200" alt="Training 7">
+            <img src="Images/roomtraining4.jpg" class="gallery-img-200" alt="Training 8">
+        </div>
+
+        <h4 class="subsection-heading">Competitions</h4>
+        <p class="subsection-text">Divisional and school-level competitions where students showcase their skills and talents. From school-level webpage creation contests to division-level competitions in typing-speed </p>
+        <div class="gallery gallery-3column">
+            <div class="image-container">
+                <img src="Images/top1webpagecontest.jpg">
+                <div class="image-description">Won 1st Place in National Tech-Voc Day's Webpage Contest</div>
+            </div>
+            <div class="image-container">
+                <img src="Images/epwin1.jpg">
+                <div class="image-description">Won 1st Place E-Poster Making Contest during a National Tech-Voc Day Celebration</div>
+            </div>
+            <div class="image-container">
+                <img src="Images/3rdplace informercial.jpg">
+                <div class="image-description">Won 3rd place in the Values Informational Contest during the Filipino Values Month Celebration</div>
+            </div>
+            <div class="image-container">
+                <img src="Images/bnw1.jpg">
+                <div class="image-description">Won a 5th runner-up position during the school's <br>Buwan ng Wika Event</div>
+            </div>
+            <div class="image-container">
+                <img src="Images/2ndplaceparolmaking.jpg">
+                <div class="image-description">Won 2nd Place Parol Making Competition with outstanding craftsmanship and cooperation</div>
+            </div>
+            <div class="image-container">
+                <img src="Images/norton.jpg" alt="Norton Award">
+                <div class="image-description">Won 1st Place (Champion) in Damath Division Level in the G7-8 Category</div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="container">
+        <h2 class="section-title">Photo Gallery and Video Highlights</h2>
+        <section class="info-section">
+            <div class="description">
+                <h2>Event Photos and Videos</h2>
+                <p>Visual documentation of achievements, events, and activities throughout the academic years of STVEP (including other subjects).</p>
+            </div>
+        </section>
+
+        <input type="radio" id="photoToggle" name="gallery" class="gallery-radio" checked>
+        <input type="radio" id="videoToggle" name="gallery" class="gallery-radio">
+
+        <div style="display: flex; justify-content: center; gap: 20px; margin: 30px 0; padding: 0 20px;">
+            <label for="photoToggle" class="gallery-label gallery-label-active">Photo Gallery</label>
+            <label for="videoToggle" class="gallery-label gallery-label-inactive">Video Highlights</label>
+        </div>
+
+        <div id="photoGallery" class="gallery gallery-section gallery-3col">
+            <img src="Images/outstandingtype.jpg" class="gallery-img-200">
+            <img src="Images/hl2.jpg" class="gallery-img-200">
+            <img src="Images/hl6.jpg" class="gallery-img-200">
+            <img src="Images/hl8.jpg" class="gallery-img-200">
+            <img src="Images/hl3.jpg" class="gallery-img-200">
+            <img src="Images/hl5.jpg" class="gallery-img-200">
+        </div>
+
+        <div id="videoGallery" class="gallery gallery-section" style="display: flex; justify-content: center;">
+            <video src="Images/STVEP of Capiz NHS Best Practices.mp4"  loop controls class="gallery-video" style="width: auto; height: auto;"></video>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        particlesJS('particles-js', {
+            "particles": {
+                "number": {
+                    "value": 150,
+                    "density": {
+                        "enable": true,
+                        "value_area": 1000
+                    }
+                },
+                "color": {
+                    "value": ["#0047AB"]
+                },
+                "shape": {
+                    "type": "circle",
+                    "stroke": {
+                        "width": 0,
+                        "color": "#0047AB"
+                    }
+                },
+                "opacity": {
+                    "value": 0.7,
+                    "random": true,
+                    "anim": {
+                        "enable": true,
+                        "speed": 1,
+                        "opacity_min": 0.2,
+                        "sync": false
+                    }
+                },
+                "size": {
+                    "value": 4,
+                    "random": true,
+                    "anim": {
+                        "enable": true,
+                        "speed": 3,
+                        "size_min": 0.5,
+                        "sync": false
+                    }
+                },
+                "line_linked": {
+                    "enable": true,
+                    "distance": 150,
+                    "color": "#0047AB",
+                    "opacity": 0.5,
+                    "width": 1.5
+                },
+                "move": {
+                    "enable": true,
+                    "speed": 1.5,
+                    "direction": "none",
+                    "random": true,
+                    "straight": false,
+                    "out_mode": "out",
+                    "bounce": false
+                }
+            },
+            "interactivity": {
+                "detect_on": "canvas",
+                "events": {
+                    "onhover": {
+                        "enable": true,
+                        "mode": "grab"
+                    },
+                    "onclick": {
+                        "enable": true,
+                        "mode": "push"
+                    },
+                    "resize": true
+                },
+                "modes": {
+                    "grab": {
+                        "distance": 160,
+                        "line_linked": {
+                            "opacity": 1
+                        }
+                    },
+                    "push": {
+                        "particles_nb": 6
+                    }
+                }
+            },
+            "retina_detect": true
+        });
+
+        // Modal navigation variables
+        let currentGalleryImages = [];
+        let currentImageIndex = 0;
+        
+        // Modal navigation
+        function nextModalImage() {
+            if (currentImageIndex < currentGalleryImages.length - 1) {
+                currentImageIndex++;
+                updateModalImage();
+            }
+        }
+        
+        function prevModalImage() {
+            if (currentImageIndex > 0) {
+                currentImageIndex--;
+                updateModalImage();
+            }
+        }
+        
+        function updateModalImage() {
+            const modalMedia = document.getElementById('modalMedia');
+            const modalVideo = document.getElementById('modalVideo');
+            const currentSrc = currentGalleryImages[currentImageIndex];
+            
+            if (currentSrc.endsWith('.mp4')) {
+                modalMedia.style.display = 'none';
+                modalVideo.style.display = 'block';
+                modalVideo.src = currentSrc;
+            } else {
+                modalVideo.style.display = 'none';
+                modalMedia.style.display = 'block';
+                modalMedia.src = currentSrc;
+            }
+        }
+
+        // Handle media clicks to open modal
+        const mediaModal = document.getElementById('mediaModal');
+        const modalMedia = document.getElementById('modalMedia');
+        const modalVideo = document.getElementById('modalVideo');
+        const modalClose = document.querySelector('.modal-close');
+
+        // Get all images and videos and add clickable class
+        const allImages = document.querySelectorAll('img');
+        const allVideos = document.querySelectorAll('video');
+
+        allImages.forEach(img => {
+            // Skip the banner logo
+            if (!img.classList.contains('banner-logo')) {
+                img.classList.add('clickable');
+                img.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    
+                    // Find the gallery this image belongs to
+                    let gallery = this.closest('.gallery') || this.closest('.design-gallery');
+                    
+                    if (gallery) {
+                        // Get all images in this gallery (including videos)
+                        const allGalleryMedia = Array.from(gallery.querySelectorAll('img, video'));
+                        currentGalleryImages = allGalleryMedia.map(m => m.src).filter(src => src);
+                        currentImageIndex = allGalleryMedia.indexOf(this);
+                    } else {
+                        // Single image, no navigation
+                        currentGalleryImages = [this.src];
+                        currentImageIndex = 0;
+                    }
+                    
+                    modalMedia.src = this.src;
+                    modalMedia.style.display = 'block';
+                    modalVideo.style.display = 'none';
+                    mediaModal.classList.add('active');
+                });
+            }
+        });
+
+        allVideos.forEach(video => {
+            video.classList.add('clickable');
+            video.addEventListener('click', function(e) {
+                e.stopPropagation();
+                
+                // Find the gallery this video belongs to
+                let gallery = this.closest('.gallery') || this.closest('.design-gallery');
+                
+                if (gallery) {
+                    // Get all images/videos in this gallery
+                    const allGalleryMedia = Array.from(gallery.querySelectorAll('img, video'));
+                    currentGalleryImages = allGalleryMedia.map(m => m.src).filter(src => src);
+                    currentImageIndex = allGalleryMedia.indexOf(this);
+                } else {
+                    // Single video, no navigation
+                    currentGalleryImages = [this.src];
+                    currentImageIndex = 0;
+                }
+                
+                modalVideo.src = this.src;
+                modalVideo.style.display = 'block';
+                modalMedia.style.display = 'none';
+                mediaModal.classList.add('active');
+            });
+        });
+
+        // Close modal when click on close button
+        modalClose.addEventListener('click', function() {
+            mediaModal.classList.remove('active');
+        });
+
+        // Close modal when click outside the content
+        mediaModal.addEventListener('click', function(event) {
+            if (event.target === mediaModal) {
+                mediaModal.classList.remove('active');
+            }
+        });
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape' && mediaModal.classList.contains('active')) {
+                mediaModal.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+
+</html>

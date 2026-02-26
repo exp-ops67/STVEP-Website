@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STVEP - Projects & Innovations</title>
+    <link rel="icon" href="Images/stveplogo.png">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #090615 0%, #0f0c1d 50%, #1a0a2e 100%);
+            color: #e0e0f0;
+            overflow-x: hidden;
+        }
+        
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            top: 0;
+            left: 0;
+        }
+        
+        .banner {
+            background: linear-gradient(135deg, #1a0a2e 0%, #0f0c1d 100%);
+            padding: 20px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid #4da6ff;
+            box-shadow: 0 4px 12px rgba(77, 166, 255, 0.3);
+            position: relative;
+            z-index: 10;
+            pointer-events: auto;
+        }
+        
+        .banner-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-shrink: 0;
+        }
+        
+        .banner-logo {
+            width: 170px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        
+        .banner-content {
+            text-align: center;
+        }
+        
+        .banner-content h1 {
+            margin: 0;
+            font-size: 1.1rem;
+            color: #4da6ff;
+            text-shadow: 0 0 15px rgba(77, 166, 255, 0.3);
+        }
+        
+        .banner-content p {
+            margin: 5px 0 0 0;
+            font-size: 0.8rem;
+            color: #b8e3ff;
+            opacity: 75%;
+        }
+        
+        .navbar {
+            background: transparent;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            box-shadow: none;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .navbar ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 0;
+            align-items: center;
+        }
+        
+        .navbar li {
+            border-right: 1px solid #4da6ff;
+            padding: 0 15px;
+        }
+        
+        .navbar li:last-child {
+            border-right: none;
+        }
+        
+        .navbar a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 4px 0;
+            position: relative;
+            transition: 0.3s ease;
+        }
+        
+        .navbar a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -3px;
+            width: 0%;
+            height: 2px;
+            background: #4da6ff;
+            transition: width 0.3s ease;
+        }
+        
+        .navbar a:hover::after,
+        .navbar a.active::after {
+            width: 100%;
+        }
+        
+        .navbar a:hover {
+            color: #b8e3ff;
+        }
+        
+        .container {
+            background: rgba(25, 30, 50, 0.4);
+            backdrop-filter: blur(10px);
+            max-width: 1250px;
+            margin: 35px auto;
+            border-radius: 16px;
+            border: 1px solid rgba(0, 180, 216, 0.15);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            position: relative;
+            overflow: hidden;
+            z-index: 2;
+        }
+        
+        @keyframes pulseBorder {
+            0% {
+                border-color: rgba(0, 180, 216, 0.2);
+            }
+            50% {
+                border-color: rgba(0, 180, 216, 0.8);
+            }
+            100% {
+                border-color: rgba(0, 180, 216, 0.2);
+            }
+        }
+        
+        .hero {
+            display: flex;
+            align-items: center;
+            padding: 50px;
+            gap: 50px;
+        }
+        
+        .hero-text {
+            width: 55%;
+        }
+        
+        .hero-text h1 {
+            font-size: 38px;
+            line-height: 1.2;
+            color: #ffffff;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        
+        .hero-text span {
+            color: #4da6ff;
+            background: linear-gradient(135deg, #4da6ff, #00e5ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-text p {
+            color: #b8c8e0;
+            text-align: justify;
+            margin-bottom: 25px;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        
+        .hero-image img,
+        .hero-image video {
+            width: 100%;
+            border-radius: 12px;
+            border: 1px solid rgba(0, 180, 216, 0.3);
+            box-shadow: 0 4px 20px rgba(0, 180, 216, 0.15), inset 0 1px 2px rgba(255, 255, 255, 0.1);
+            animation: pulseBorder 4s infinite;
+        }
+        
+        .info-section {
+            display: flex;
+            padding: 40px 50px;
+            gap: 40px;
+            background: rgba(0, 20, 40, 0.2);
+            border-top: 1px solid rgba(0, 180, 216, 0.1);
+        }
+        
+        .description h2 {
+            color: #4da6ff;
+            margin-bottom: 15px;
+            font-size: 26px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .description {
+            flex: 0 0 40%;
+        }
+        
+        .info-box {
+            flex: 1;
+            padding: 30px;
+            border-left: 5px solid #4da6ff;
+            background: rgba(0, 180, 216, 0.08);
+            border-radius: 8px;
+        }
+        
+        .info-box img,
+        .info-box video {
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid rgba(0, 180, 216, 0.2);
+        }
+        
+        .video-container {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                margin: 20px 10px;
+            }
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(8px);
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            border: 2px solid #4da6ff;
+            box-shadow: 0 0 40px rgba(0, 180, 216, 0.3);
+            border-radius: 12px;
+            position: relative;
+        }
+        
+        .modal-content img,
+        .modal-content video {
+            max-width: 100%;
+            max-height: 85vh;
+            border-radius: 10px;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 30px;
+            color: #fff;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 2001;
+            transition: all 0.2s ease;
+        }
+        
+        .modal-close:hover {
+            color: #4da6ff;
+            transform: scale(1.2);
+        }
+        
+        .modal-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(77, 166, 255, 0.2);
+            border: 2px solid #4da6ff;
+            color: #4da6ff;
+            font-size: 32px;
+            padding: 15px 20px;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2001;
+        }
+        
+        .modal-nav-btn:hover {
+            background: rgba(77, 166, 255, 0.4);
+            box-shadow: 0 4px 15px rgba(77, 166, 255, 0.4);
+        }
+        
+        .modal-nav-btn:active {
+            transform: translateY(-50%) scale(0.95);
+        }
+        
+        .modal-nav-btn.prev-modal {
+            left: 20px;
+        }
+        
+        .modal-nav-btn.next-modal {
+            right: 20px;
+        }
+        
+        img.clickable,
+        video.clickable {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        img.clickable:hover,
+        video.clickable:hover {
+            transform: scale(1.03);
+            box-shadow: 0 4px 12px rgba(0, 180, 216, 0.25);
+        }
+        
+        .section-title {
+            text-align: center;
+            color: #4da6ff;
+            font-size: 2.4rem;
+            margin: 50px 0 35px 0;
+            text-shadow: 0 0 15px rgba(0, 180, 216, 0.2);
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            position: relative;
+            padding-bottom: 20px;
+        }
+        
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #4da6ff, transparent);
+        }
+        
+        .description ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .description ul li {
+            padding: 12px 0 12px 30px;
+            position: relative;
+            color: #b8c8e0;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        .description ul li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #4da6ff;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        
+        .description ul li strong {
+            color: #ffffff;
+            font-weight: 600;
+        }
+        
+        .card {
+            background: rgba(0, 180, 216, 0.08);
+            border-left: 5px solid #4da6ff;
+            padding: 25px;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .card h2 {
+            color: #4da6ff;
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-size: 20px;
+            font-weight: 700;
+        }
+        
+        .card p {
+            color: #b8c8e0;
+            margin: 0 0 15px 0;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+        
+        .gallery {
+            display: grid;
+            gap: 10px;
+        }
+        
+        .gallery.grid-3 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .gallery.grid-3 img {
+            height: 150px;
+        }
+
+        .gallery.grid-4 {
+            grid-template-columns: repeat(3, 1fr);
+        }
+        
+        .gallery img {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid rgba(0, 180, 216, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .gallery img:hover {
+            transform: scale(1.03);
+            box-shadow: 0 4px 12px rgba(0, 180, 216, 0.2);
+        }
+        
+        .gallery video {
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid rgba(0, 180, 216, 0.3);
+        }
+        
+        .design-gallery {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 15px;
+            width: 100%;
+            margin-top: 30px;
+        }
+        
+        .design-gallery img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            height: auto;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid rgba(0, 180, 216, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: block;
+        }
+        
+        .design-gallery img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(77, 166, 255, 0.3);
+            border-color: rgba(77, 166, 255, 0.6);
+        }
+        
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+            padding: 0;
+        }
+        
+        .cards-grid .card:nth-child(1),
+        .cards-grid .card:nth-child(2) {
+            max-width: 85%;
+            justify-self: center;
+            max-height: 425px;
+        }
+        
+        .cards-grid .card:nth-child(2) {
+            border-left: none;
+            border-right: 5px solid #4da6ff;
+        }
+        
+        .cards-grid .card:nth-child(3) {
+            grid-column: 1 / -1;
+            max-width: 50%;
+            margin: 0 auto;
+            height: 450px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="particles-js"></div>
+
+    <div class="modal" id="mediaModal">
+        <span class="modal-close">&times;</span>
+        <button class="modal-nav-btn prev-modal" onclick="prevModalImage()">&#10094;</button>
+        <div class="modal-content">
+            <img id="modalMedia" src="" style="display:none;">
+            <video id="modalVideo" style="display:none;" controls></video>
+        </div>
+        <button class="modal-nav-btn next-modal" onclick="nextModalImage()">&#10095;</button>
+    </div>
+
+    <div class="banner">
+        <div class="banner-left">
+            <img src="Images/stveplogo.png" class="banner-logo">
+            <div class="banner-content">
+                <h1>Strengthened Technical-Vocational Education Program</h1>
+                <p>"Empowering Tomorrow's Workforce: Building Skills, Building Futures"</p>
+            </div>
+        </div>
+        <nav class="navbar">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About STVEP</a></li>
+                <li><a class="active" href="projectsninnovations.html">Projects & Innovations</a></li>
+                <li><a href="achievements.html">Achievements & Exclusive Events</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <h2 class="section-title">Projects & Innovations</h2>
+
+    <div class="container">
+        <section class="hero">
+            <div class="hero-text">
+                <h1>Empowering <span><br>Digital Innovators</span><br><br>School Year <br>2025-2026</h1>
+                <p>Capiz National High School integrates advanced technical-vocational training with academic excellence.</p>
+            </div>
+            <div class="hero-image">
+                <div class="video-container">
+                    <video src="Videos/webpage-contest.mp4" muted loop autoplay style="width: 100%; border-radius: 10px; border: 1px solid rgba(0, 180, 216, 0.5); animation: pulseBorder 4s infinite;"></video>
+                </div>
+            </div>
+        </section>
+
+        <section class="info-section">
+            <div class="description">
+                <h2>Technical Advantage</h2>
+                <ul>
+                    <li><strong>Hands-on Training:</strong> Real-world I.C.T experience.</li>
+                    <li><strong>Typing with amazing efficiency:</strong> Direct alignment with national competency standards.</li>
+                </ul>
+            </div>
+            <div class="info-box">
+                <div class="video-container">
+                    <img src="Images/typingesak.jpg" style="width: 100%; border-radius: 10px; border: 1px solid rgba(0, 180, 216, 0.3);">
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="container">
+        <img src="Images/nationaltechvoc.jpg" style="width: 85%; height: auto; object-fit: cover; border-radius: 10px; border: 1px solid rgba(0, 180, 216, 0.3); margin: 0 auto 20px; display: block; pointer-events: none; cursor: auto;">
+        <div class="cards-grid">
+            <div class="card">
+                <h2>Typing Speed Contest</h2>
+                <p>This typing speed contest showcases the skills of students in typing speed and accuracy under competitive conditions, with a student from Grade 7 - Debian getting an impressive WPM score result with an amazing gross-typing statistic.</p>
+                <div class="gallery grid-3">
+                    <img src="Images/type1.jpg">
+                    <img src="Images/type2.jpg">
+                    <img src="Images/typeresult1.jpg">
+                    <img src="Images/typeresult2.jpg">
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>E-Poster Making Contest</h2>
+                <p>This contest will showcase the creativity and technical skills of students in creating an e-poster design using user-friendly graphics design applications for a specific topic.</p>
+                <div class="gallery grid-4">
+                    <img src="Images/eposter1.jpg">
+                    <img src="Images/eposter2.jpg">
+                    <img src="Images/eposter3.jpg">
+                    <img src="Images/eposter4.jpg">
+                    <img src="Images/eposter5.jpg">
+                    <img src="Images/eposter6.jpg">
+                    <img src="Images/eposter7.jpg">
+                    <img src="Images/eposter8.jpg">
+                    <img src="Images/eposter9.jpg">
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Project ESAK</h2>
+                <p>Typing test practice and skill development improvement from students.</p>
+                <img src="Images/projectesak1.jpg" muted loop autoplay style="width: 100%; border-radius: 10px; border: 1px solid rgba(0, 180, 216, 0.3); margin-top: auto;"></video>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2 class="section-title">Web Design and CSS Sample Layouts</h2>
+        <section class="info-section" style="flex-direction: column;">
+            <div class="description">
+                <h2>Students Output in Website</h2>
+                <p>A showcase of a student's final output for the website about a certain topic.</p>
+            </div>
+            <div class="design-gallery">
+                <img src="Images/Web Output/anton.jpg" class="clickable">
+                <img src="Images/Web Output/zak.jpg" class="clickable">
+                <img src="Images/Web Output/brit.jpg" class="clickable">
+                <img src="Images/Web Output/cres.jpg" class="clickable">
+                <img src="Images/Web Output/DAN yel.jpg" class="clickable">
+                <img src="Images/Web Output/idmar.jpg" class="clickable">
+                <img src="Images/Web Output/kirt.jpg" class="clickable">
+                <img src="Images/stveplogo.png" class="clickable">
+                <img src="Images/Web Output/jicob.jpg" class="clickable">
+                <img src="Images/Web Output/yuen1.jpg" class="clickable">
+                <img src="Images/Web Output/patreck.jpg" class="clickable">
+                <img src="Images/Web Output/marcc.jpg" class="clickable">
+                <img src="Images/Web Output/dan linon.jpg" class="clickable">
+                <img src="Images/Web Output/marksthespot.jpg" class="clickable">
+                <img src="Images/Web Output/pau1.jpg" class="clickable">
+                <img src="Images/Web Output/thrixy.jpg" class="clickable">
+                <img src="Images/Web Output/gina.jpg" class="clickable">
+                <img src="Images/Web Output/bia.jpg" class="clickable">
+                <img src="Images/Web Output/jiwil.jpg" class="clickable">
+                <img src="Images/Web Output/ace.jpg" class="clickable">
+                <img src="Images/Web Output/kreshane.jpg" class="clickable">
+                <img src="Images/Web Output/lorraine.jpg" class="clickable">
+                <img src="Images/Web Output/meri.jpg" class="clickable">
+                <img src="Images/Web Output/duru.jpg" class="clickable">
+                <img src="Images/Web Output/ten.jpg" class="clickable">
+                <img src="Images/Web Output/samna.jpg" class="clickable">
+                <img src="Images/Web Output/negcol.jpg" class="clickable">
+                <img src="Images/Web Output/riniga.jpg" class="clickable">
+                <img src="Images/Web Output/lexa.jpg" class="clickable">
+                <img src="Images/Web Output/gwin.jpg" class="clickable">
+                <img src="Images/stveplogo.png" class="clickable">
+                <img src="Images/Web Output/sieal.jpg" class="clickable">
+            </div>
+        </section>
+    </div>
+
+    <div class="container">
+        <h2 class="section-title">Community Linkages</h2>
+        <section class="info-section">
+            <div class="description">
+                <h2>Home-Based Tree Planting</h2>
+                <p>EHome-Based Tree Planting is a student-led environmental advocacy and reforestation initiative that empowers learners to take climate action directly from their own homes. Guided by our teacher, students planted tree-bearing seeds as part of our projects and innovations program, transforming simple spaces into growing contributions to a greener future.
+
+This initiative promotes environmental responsibility, sustainability, and hands-on learning by encouraging students to nurture trees from seed to sapling. Through this effort, we not only support reforestation but also develop a deeper understanding of ecological balance, biodiversity, and the importance of caring for our planet.</p>
+            </div>
+            <div class="info-box" style="width: 100%; border-left: none; display: grid; grid-template-columns: repeat(8, 1fr); gap: 10px;">
+                <img src="Images/Tree Planting/antoinetree.jpg" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(0, 180, 216, 0.3);">
+                <img src="Images/Tree Planting/zachtree.jpg" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(0, 180, 216, 0.3);">
+                <img src="Images/Tree Planting/brettree.jpg" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(0, 180, 216, 0.3);">
+                <img src="Images/stveplogo.png" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(0, 180, 216, 0.3);">
+                <img src="Images/Tree Planting/danieltree.jpg" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(0, 180, 216, 0.3);">
+                <img src="Images/Tree Planting/edmartree.jpg" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(0, 180, 216, 0.3);">
+                <img src="Images/Tree Planting/kurttree.jpg" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(0, 180, 216, 0.3);">
+                <img src="Images/stveplogo.png" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(0, 180, 216, 0.3);">
+                <img src="Images/Tree Planting/jacobtree.jpg" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(0, 180, 216, 0.3);">
+                <img src="Images/Tree Planting/yuentree.jpg" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(0, 180, 216, 0.3);">
+                <img src="Images/Tree Planting/patricktree.jpg" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(0, 180, 216, 0.3);">
+                <img src="Images/Tree Planting/marctree.jpg" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(0, 180, 216, 0.3);">
+                <img src="Images/Tree Planting/dantree.jpg" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(0, 180, 216, 0.3);">
+                <img src="Images/Tree Planting/marktree.jpg" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(0, 180, 216, 0.3);">
+                <img src="Images/Tree Planting/pauleentree.jpg" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(0, 180, 216, 0.3);">
+                <img src="Images/Tree Planting/threxcytree.jpg" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(0, 180, 216, 0.3);">
+                <img src="Images/Tree Planting/giannatree.jpg" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(0, 180, 216, 0.3);">
+                <img src="Images/Tree Planting/beatree.jpg" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(0, 180, 216, 0.3);">
+                <img src="Images/Tree Planting/jeweltree.jpg" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(0, 180, 216, 0.3);">
+                <img src="Images/Tree Planting/aicertree.jpg" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(0, 180, 216, 0.3);">
+                <img src="Images/Tree Planting/krishanetree.jpg" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(0, 180, 216, 0.3);">
+                <img src="Images/Tree Planting/lortree.jpg" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(0, 180, 216, 0.3);">
+                <img src="Images/Tree Planting/marytree.jpg" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(0, 180, 216, 0.3);">
+                <img src="Images/Tree Planting/dhrewtree.jpg" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(0, 180, 216, 0.3);">
+                <img src="Images/Tree Planting/christinetree.jpg" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(0, 180, 216, 0.3);">
+                <img src="Images/Tree Planting/samtree.jpg" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(0, 180, 216, 0.3);">
+                <img src="Images/Tree Planting/nicoletree.jpg" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(0, 180, 216, 0.3);">
+                <img src="Images/Tree Planting/regtree.jpg" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(0, 180, 216, 0.3);">
+                <img src="Images/Tree Planting/alexatree.jpg" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(0, 180, 216, 0.3);">
+                <img src="Images/Tree Planting/gwentree.jpg" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(0, 180, 216, 0.3);">
+                <img src="Images/Tree Planting/ninatree.jpg" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(0, 180, 216, 0.3);">
+                <img src="Images/Tree Planting/sealtieltree.jpg" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(0, 180, 216, 0.3);">
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Modal navigation variables
+        let currentGalleryImages = [];
+        let currentImageIndex = 0;
+        
+        // Modal navigation
+        function nextModalImage() {
+            if (currentImageIndex < currentGalleryImages.length - 1) {
+                currentImageIndex++;
+                updateModalImage();
+            }
+        }
+        
+        function prevModalImage() {
+            if (currentImageIndex > 0) {
+                currentImageIndex--;
+                updateModalImage();
+            }
+        }
+        
+        function updateModalImage() {
+            const modalMedia = document.getElementById('modalMedia');
+            const modalVideo = document.getElementById('modalVideo');
+            const currentSrc = currentGalleryImages[currentImageIndex];
+            
+            if (currentSrc.endsWith('.mp4')) {
+                modalMedia.style.display = 'none';
+                modalVideo.style.display = 'block';
+                modalVideo.src = currentSrc;
+            } else {
+                modalVideo.style.display = 'none';
+                modalMedia.style.display = 'block';
+                modalMedia.src = currentSrc;
+            }
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <!---used for background effects-->
+    <script>
+        particlesJS('particles-js', {
+            "particles": {
+                "number": {
+                    "value": 150,
+                    "density": {
+                        "enable": true,
+                        "value_area": 1000
+                    }
+                },
+                "color": {
+                    "value": ["#0047AB"]
+                },
+                "shape": {
+                    "type": "circle",
+                    "stroke": {
+                        "width": 0,
+                        "color": "#0047AB"
+                    }
+                },
+                "opacity": {
+                    "value": 0.7,
+                    "random": true,
+                    "anim": {
+                        "enable": true,
+                        "speed": 1,
+                        "opacity_min": 0.2,
+                        "sync": false
+                    }
+                },
+                "size": {
+                    "value": 4,
+                    "random": true,
+                    "anim": {
+                        "enable": true,
+                        "speed": 3,
+                        "size_min": 0.5,
+                        "sync": false
+                    }
+                },
+                "line_linked": {
+                    "enable": true,
+                    "distance": 150,
+                    "color": "#0047AB",
+                    "opacity": 0.5,
+                    "width": 1.5
+                },
+                "move": {
+                    "enable": true,
+                    "speed": 1.5,
+                    "direction": "none",
+                    "random": true,
+                    "straight": false,
+                    "out_mode": "out",
+                    "bounce": false
+                }
+            },
+            "interactivity": {
+                "detect_on": "canvas",
+                "events": {
+                    "onhover": {
+                        "enable": true,
+                        "mode": "grab"
+                    },
+                    "onclick": {
+                        "enable": true,
+                        "mode": "push"
+                    },
+                    "resize": true
+                },
+                "modes": {
+                    "grab": {
+                        "distance": 160,
+                        "line_linked": {
+                            "opacity": 1
+                        }
+                    },
+                    "push": {
+                        "particles_nb": 6
+                    }
+                }
+            },
+            "retina_detect": true
+        });
+
+        // Handle media clicks to open modal
+        const mediaModal = document.getElementById('mediaModal');
+        const modalMedia = document.getElementById('modalMedia');
+        const modalVideo = document.getElementById('modalVideo');
+        const modalClose = document.querySelector('.modal-close');
+
+        // Get all images and videos and add clickable class
+        const allImages = document.querySelectorAll('img');
+        const allVideos = document.querySelectorAll('video');
+
+        allImages.forEach(img => {
+            // Skip the banner logo
+            if (!img.classList.contains('banner-logo')) {
+                img.classList.add('clickable');
+                img.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    
+                    // Find the gallery this image belongs to
+                    let gallery = this.closest('.gallery') || this.closest('.design-gallery');
+                    
+                    if (gallery) {
+                        // Get all images in this gallery (including videos)
+                        const allGalleryMedia = Array.from(gallery.querySelectorAll('img, video'));
+                        currentGalleryImages = allGalleryMedia.map(m => m.src).filter(src => src);
+                        currentImageIndex = allGalleryMedia.indexOf(this);
+                    } else {
+                        // Single image, no navigation
+                        currentGalleryImages = [this.src];
+                        currentImageIndex = 0;
+                    }
+                    
+                    modalMedia.src = this.src;
+                    modalMedia.style.display = 'block';
+                    modalVideo.style.display = 'none';
+                    mediaModal.classList.add('active');
+                });
+            }
+        });
+
+        allVideos.forEach(video => {
+            video.classList.add('clickable');
+            video.addEventListener('click', function(e) {
+                e.stopPropagation();
+                
+                // Find the gallery this video belongs to
+                let gallery = this.closest('.gallery') || this.closest('.design-gallery');
+                
+                if (gallery) {
+                    // Get all images/videos in this gallery
+                    const allGalleryMedia = Array.from(gallery.querySelectorAll('img, video'));
+                    currentGalleryImages = allGalleryMedia.map(m => m.src).filter(src => src);
+                    currentImageIndex = allGalleryMedia.indexOf(this);
+                } else {
+                    // Single video, no navigation
+                    currentGalleryImages = [this.src];
+                    currentImageIndex = 0;
+                }
+                
+                modalVideo.src = this.src;
+                modalVideo.style.display = 'block';
+                modalMedia.style.display = 'none';
+                mediaModal.classList.add('active');
+            });
+        });
+
+        if (modalClose) {
+            modalClose.addEventListener('click', function() {
+                mediaModal.classList.remove('active');
+                modalMedia.src = '';
+                modalVideo.src = '';
+            });
+        }
+
+        mediaModal.addEventListener('click', function(event) {
+            if (event.target === mediaModal) {
+                mediaModal.classList.remove('active');
+                modalMedia.src = '';
+                modalVideo.src = '';
+            }
+        });
+    </script>
+
+</body>
+</html>
